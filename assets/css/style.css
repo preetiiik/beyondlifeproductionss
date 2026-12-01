@@ -782,3 +782,22 @@ html.lenis { scroll-behavior: auto; }
   .insta__tag b { font-size: clamp(10px, 3.5vw, 16px); white-space: nowrap; }
   .footer__legal { gap: 16px; }
 }
+
+/* Keep the shared contact strip above the sticky hero on interior pages. */
+.about-page .insta { z-index: 1; }
+@media (max-width: 560px) { .insta__tag { width: min(90%, 430px); padding: 18px 12px; } .insta__tag b { font-size: clamp(14px, 4.2vw, 20px); overflow-wrap: anywhere; text-align: center; } }
+
+.music-control { position: fixed; z-index: 100; right: 24px; bottom: 24px; display: grid; place-items: center; width: 52px; height: 52px; padding: 13px; border: 0; background: transparent; color: var(--gold); cursor: pointer; }
+.music-control svg { width: 100%; height: 100%; }
+.music-control__pause { position: absolute; right: 8px; bottom: 8px; width: 12px; height: 12px; border-radius: 50%; background: #b7936e; display: none; }
+.music-control.is-playing .music-control__pause { display: block; }
+.music-control__pause::after { content: ''; position: absolute; inset: 3px 4px; border-left: 2px solid #fff; border-right: 2px solid #fff; }
+.music-control:focus-visible { outline: 2px solid #b7936e; outline-offset: 4px; }
+.music-control:disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 560px) { .music-control { right: 16px; bottom: 16px; width: 46px; height: 46px; padding: 11px; } }
+
+@media (max-width: 560px) {
+  .about-header::before { height: 190px; background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
+  .hero .nav { isolation: isolate; }
+  .hero .nav::before { content: ''; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 190px; background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.4) 48%, transparent 100%); pointer-events: none; }
+}
