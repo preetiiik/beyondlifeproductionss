@@ -101,3 +101,7 @@
 .story-tile.has-story-reveal:nth-child(even) { transition-delay: .15s; }
 .story-tile.has-story-reveal.is-visible { opacity: 1; transform: none; clip-path: inset(0); }
 @media (prefers-reduced-motion: reduce) { .story-tile.has-story-reveal { opacity: 1; transform: none; clip-path: none; transition: none; } }
+
+@media (max-width: 560px) {
+  .photo-introduction__image img { aspect-ratio: 4 / 5; }
+}
