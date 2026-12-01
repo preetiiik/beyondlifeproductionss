@@ -4,8 +4,7 @@
    All sizes scale from the 1440px design via --u (1 design px).
    ========================================================= */
 
-/* Le Jour Serif is the brand display face. Add the licensed file to
-   fonts/ and it is used automatically; Italiana is the stand-in. */
+
 
 
 .bl-films {
@@ -14,7 +13,7 @@
   --gold: #b7936e;
   --sand: #bfb5a0;
   --sand-dim: #786f5d;
-  --display: "Le Jour Serif", "Italiana", Georgia, serif;
+  --display: "Le Jour Serif", serif;
   --sans: "Montserrat", system-ui, sans-serif;
   --ease: cubic-bezier(.19, 1, .22, 1);
 
