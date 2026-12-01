@@ -79,3 +79,16 @@
   if (motion.addEventListener) motion.addEventListener('change', configure);
   configure();
 })();
+
+(function () {
+  'use strict';
+  var section = document.querySelector('.films-introduction');
+  if (!section || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      entry.target.classList.toggle('is-visible', entry.isIntersecting);
+    });
+  }, { threshold: 0.12 });
+  section.classList.add('has-text-reveal');
+  observer.observe(section);
+})();
