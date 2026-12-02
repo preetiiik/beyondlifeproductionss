@@ -248,3 +248,11 @@
   .bl-films__title .bl-films__mobile-break:first-child { display: none; }
   .bl-films__progress { margin-top: 30px; }
 }
+
+.bl-film__media picture { display: contents; }
+.bl-film__media img[alt="Neha and Uthsav"],
+.bl-film.is-active .bl-film__media:hover img[alt="Neha and Uthsav"] { object-fit: cover; object-position: center 25%; transform: none; }
+
+@media (min-width: 901px) {
+  .bl-film--vimeo:first-child .bl-film__media { height: auto; aspect-ratio: 16 / 9; }
+}
