@@ -243,3 +243,8 @@
   .bl-film__media--text p { width: min(90%, calc(719 * var(--u))); }
   .bl-film--vimeo .bl-film__media::after { content: ""; position: absolute; inset: 65px 0 65px; }
 }
+
+@media (max-width: 560px) {
+  .bl-films__title .bl-films__mobile-break:first-child { display: none; }
+  .bl-films__progress { margin-top: 30px; }
+}

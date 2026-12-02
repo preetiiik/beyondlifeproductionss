@@ -60,7 +60,8 @@
 .about-story__images--second { grid-template-columns: .75fr 1.25fr; margin-top: 20px; }
 .about-story__images img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
 .about-story__images.has-reveal img { opacity: 0; clip-path: inset(0 100% 0 0); transition: opacity .4s ease, clip-path .8s cubic-bezier(.22,.61,.36,1); }
-.about-story__images.has-reveal img + img { clip-path: inset(100% 0 0 0); transition-delay: .15s; }
+.about-story__images.has-reveal:not(.about-story__images--second) picture:nth-child(2) img,
+.about-story__images--second.has-reveal picture:first-child img { clip-path: inset(100% 0 0 0); transition-delay: .15s; }
 .about-story__images.has-reveal.is-visible img { opacity: 1; clip-path: inset(0); }
 @media (prefers-reduced-motion: reduce) { .about-story__images.has-reveal img { opacity: 1; clip-path: none; transition: none; } }
 .about-story__watermark { position: absolute; bottom: -.30em; right: 1%; color: rgba(255,255,255,.035); font: 400 23vw/.8 var(--display); letter-spacing: -.07em; }
@@ -152,13 +153,6 @@
   .about-header::before { height: 190px; background: linear-gradient(180deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.55) 48%, transparent 100%); }
 }
 
-@media (max-width: 560px) {
-  .about-story__images.has-reveal img, .about-story__images.has-reveal img + img { clip-path: none; transform: translateY(14px); transition: opacity .55s ease, transform .65s ease; }
-  .about-story__images.has-reveal.is-visible img { transform: none; }
-}
-@media (max-width: 560px) and (prefers-reduced-motion: reduce) {
-  .about-story__images.has-reveal img, .about-story__images.has-reveal img + img { transform: none; transition: none; }
-}
 .about-story__images picture { display: block; min-width: 0; min-height: 0; overflow: hidden; }
 
 /* Compact hero copy on phones across the interior pages. */
@@ -180,4 +174,14 @@
 @media (max-width: 560px) {
   .about-story { padding-top: 45px; }
   .about-invitation { padding-block: 50px; }
+}
+
+.about-story__images.has-reveal.is-visible picture img { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) { .about-story__images.has-reveal picture img { clip-path: none; } }
+
+.about-story__images.has-reveal.is-visible:not(.about-story__images--second) picture:nth-child(2) img,
+.about-story__images--second.has-reveal.is-visible picture:first-child img { clip-path: inset(0); }
+@media (prefers-reduced-motion: reduce) {
+  .about-story__images.has-reveal:not(.about-story__images--second) picture:nth-child(2) img,
+  .about-story__images--second.has-reveal picture:first-child img { clip-path: none; }
 }

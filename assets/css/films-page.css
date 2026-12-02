@@ -59,3 +59,5 @@
 .films-introduction.has-text-reveal > :nth-child(4) { transition-delay: .36s; }
 .films-introduction.has-text-reveal.is-visible > * { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .films-introduction.has-text-reveal > * { opacity: 1; transform: none; transition: none; } }
+
+@media (prefers-reduced-motion: no-preference) { .films-page .films-hero { position: sticky; top: 0; z-index: 0; } }

@@ -1,4 +1,5 @@
-.photography-page .photography-hero { position: relative; }
+.photography-page .photography-hero { position: sticky; top: 0; z-index: 0; }
+@media (prefers-reduced-motion: reduce) { .photography-page .photography-hero { position: relative; } }
 .photography-hero .about-intro__image::after { background: rgba(18,17,15,.46); }
 .photography-page .photo-introduction, .photography-page .photo-collections, .photography-page .photo-gallery { position: relative; z-index: 1; }
 .photo-introduction { display: grid; grid-template-columns: 1fr; gap: clamp(35px, 5vw, 65px); justify-items: center; padding: clamp(75px, 9vw, 130px) var(--pad); background: var(--paper); }

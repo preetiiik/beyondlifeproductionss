@@ -118,3 +118,5 @@
   .contact-details { margin-top: 20px; }
   .contact-details > div { padding: 13px 0; }
 }
+
+@media (prefers-reduced-motion: no-preference) { .contact-page .contact-hero { position: sticky; top: 0; z-index: 0; } }

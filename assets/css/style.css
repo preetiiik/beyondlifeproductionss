@@ -860,9 +860,12 @@ html.lenis { scroll-behavior: auto; }
   .vf__br, .vf__cross, .vf__af { display: block; pointer-events: none; }
   .vf__br.bl, .vf__br.brr { top: calc(75cqw - 42px); bottom: auto; }
   .vf__cross { top: 37.5cqw; }
-  .vf__af { left: 38%; top: 22cqw; width: 16cqw; height: 16cqw; }
+  .vf__af { left: 72%; top: 45cqw; width: 16cqw; height: 16cqw; }
 }
 
 @media (max-width: 560px) { .ticket-watermark { font-size: 19vw; } }
 
 @media (max-width: 560px) { .watermark--year { top: -28px; } }
+
+.nav__group a[aria-current]::after { width: 100%; }
+.nav__menu a[aria-current] { border-bottom: 1px solid var(--gold-hi); }

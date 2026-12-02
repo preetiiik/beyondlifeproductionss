@@ -79,7 +79,6 @@
       entries.forEach(function (entry) {
         if (entry.intersectionRatio >= 0.3) {
           entry.target.classList.add('is-visible');
-          if (window.matchMedia('(max-width: 560px)').matches) imageObserver.unobserve(entry.target);
         } else if (!entry.isIntersecting) entry.target.classList.remove('is-visible');
       });
     }, { threshold: [0, 0.3] });
