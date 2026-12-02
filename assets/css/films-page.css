@@ -61,3 +61,5 @@
 @media (prefers-reduced-motion: reduce) { .films-introduction.has-text-reveal > * { opacity: 1; transform: none; transition: none; } }
 
 @media (prefers-reduced-motion: no-preference) { .films-page .films-hero { position: sticky; top: 0; z-index: 0; } }
+
+@media (max-width: 560px) { body.films-page .films-hero .about-intro__copy { top: 40px; } }

@@ -865,7 +865,7 @@ html.lenis { scroll-behavior: auto; }
 
 @media (max-width: 560px) { .ticket-watermark { font-size: 19vw; } }
 
-@media (max-width: 560px) { .watermark--year { top: -28px; } }
+@media (max-width: 560px) { .watermark--year { top: 0; font-size: 22vw; line-height: 1; } }
 
 .nav__group a[aria-current]::after { width: 100%; }
 .nav__menu a[aria-current] { border-bottom: 1px solid var(--gold-hi); }
