@@ -1,5 +1,25 @@
 (function () {
   'use strict';
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lenis = !reduceMotion && window.Lenis ? new window.Lenis({ lerp: 0.065, wheelMultiplier: 0.8, touchMultiplier: 1.1, smoothWheel: true }) : null;
+  if (lenis) {
+    window.beyondLifeLenis = lenis;
+    var animateScroll = function (time) { lenis.raf(time); requestAnimationFrame(animateScroll); };
+    requestAnimationFrame(animateScroll);
+  }
+  window.beyondLifeScrollTo = function (target) {
+    if (lenis) lenis.scrollTo(target, { duration: 1.8, easing: function (t) { return 1 - Math.pow(1 - t, 4); } });
+    else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    if (document.body.classList.contains('photography-page') || link.matches('.films-hero .about-intro__scroll')) return;
+    link.addEventListener('click', function (event) {
+      var target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target) return;
+      event.preventDefault();
+      window.beyondLifeScrollTo(target);
+    });
+  });
   document.body.classList.add('about-motion-ready');
   requestAnimationFrame(function () {
     requestAnimationFrame(function () { document.body.classList.add('is-loaded'); });
@@ -20,12 +40,14 @@
     button.setAttribute('aria-expanded', String(open));
     nav.classList.toggle('is-open', open);
     document.body.style.overflow = open ? 'hidden' : '';
+    if (lenis) { if (open) lenis.stop(); else lenis.start(); }
   });
   document.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       button.setAttribute('aria-expanded', 'false');
       nav.classList.remove('is-open');
       document.body.style.overflow = '';
+      if (lenis) lenis.start();
     }
   });
   var watermark = document.querySelector('.founder__watermark');
@@ -81,3 +103,4 @@
     updateWatermark();
   }
 })();
+

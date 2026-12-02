@@ -16,7 +16,7 @@
       var target = document.getElementById(link.getAttribute('href').slice(1));
       if (!target) return;
       event.preventDefault();
-      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      window.beyondLifeScrollTo(target);
     });
   });
   var storyTiles = document.querySelectorAll('.story-tile');

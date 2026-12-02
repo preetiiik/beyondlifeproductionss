@@ -30,7 +30,7 @@
   var scrollLink = document.querySelector('.films-hero .about-intro__scroll');
   scrollLink.addEventListener('click', function (event) {
     event.preventDefault();
-    document.getElementById('film-stories').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    window.beyondLifeScrollTo(document.getElementById('film-stories'));
   });
 })();
 
