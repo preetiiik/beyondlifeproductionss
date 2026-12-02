@@ -264,7 +264,7 @@
   var updateParallax = function () {
     if (ticketWatermark && !reduceMotion && window.innerWidth <= 560) {
       var togetherRect = ticketWatermark.parentElement.getBoundingClientRect();
-      var togetherX = (clamp(togetherRect.bottom / vh, 0, 1) - 0.5) * ticketWatermark.parentElement.clientWidth * 0.1;
+      var togetherX = -(1 - clamp(togetherRect.bottom / vh, 0, 1)) * ticketWatermark.parentElement.clientWidth * 0.08;
       ticketWatermark.style.transform = 'translate3d(' + togetherX.toFixed(1) + 'px,0,0)';
     } else if (ticketWatermark) {
       ticketWatermark.style.transform = '';
@@ -286,12 +286,15 @@
       var r = el.parentElement.getBoundingClientRect();
       if (r.bottom < 0 || r.top > vh) return;
       var x = (r.top - vh / 2) * parseFloat(el.dataset.drift);
+      if (el.classList.contains('watermark--year') && window.innerWidth <= 560) {
+        x = -(1 - clamp(r.bottom / vh, 0, 1)) * el.parentElement.clientWidth * 0.08;
+      }
       if (el.classList.contains('watermark--journey') && window.innerWidth <= 560) {
-        x = (clamp(r.bottom / vh, 0, 1) - 0.5) * el.parentElement.clientWidth * 0.12;
+        x = -(1 - clamp(r.bottom / vh, 0, 1)) * el.parentElement.clientWidth * 0.08;
       }
       if (el.classList.contains('watermark--real')) {
         if (window.innerWidth <= 560) {
-          x = (clamp(r.bottom / vh, 0, 1) - 0.5) * el.parentElement.clientWidth * 0.2;
+          x = -el.parentElement.clientWidth * 0.08 * (1 - clamp(r.bottom / vh, 0, 1));
         } else {
           var available = Math.max(0, el.parentElement.clientWidth - el.offsetWidth);
           x = -available * 0.2 * (1 - clamp(r.bottom / vh, 0, 1));
@@ -394,10 +397,10 @@
     ready.onload = function () {
       if (version !== noteVersion) return;
       image.src = n.img;
-      imageLayers[activeLayer].classList.remove('is-current');
       noteSwitchTimer = setTimeout(function () {
         if (version !== noteVersion) return;
         image.classList.add('is-current');
+        imageLayers[activeLayer].classList.remove('is-current');
         activeLayer = next;
         var q = document.getElementById('vf-quote');
         q.innerHTML = n.quote.map(function (p) { return '<p>' + p + '</p>'; }).join('');

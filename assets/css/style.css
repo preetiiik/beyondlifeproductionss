@@ -423,7 +423,7 @@ ul, ol { padding: 0; list-style: none; }
   .nav__group { display: none; }
   .nav__logo img { width: 130px; }
   .nav__toggle {
-    display: flex; flex-direction: column; justify-content: center; gap: 7px; order: 2;
+    display: flex; flex-direction: column; margin-top: -15px; justify-content: center; gap: 7px; order: 2;
     width: 44px; height: 44px; padding: 10px; border: 0; background: transparent;
   }
   .nav__toggle span:not(.sr-only) { display: block; height: 1px; background: #fff; transition: transform .3s; }
@@ -714,7 +714,7 @@ html.lenis { scroll-behavior: auto; }
 
 /* Small-screen layout refinements */
 @media (max-width: 560px) {
-  .hero { min-height: 0; }
+  .hero { min-height: 0; max-height: none; }
   .photo { padding-bottom: 45px; }
   .photo .center { margin-top: 40px; }
   .ticket__route > span { display: none; }
@@ -793,3 +793,76 @@ html.lenis { scroll-behavior: auto; }
   .hero .nav { isolation: isolate; }
   .hero .nav::before { content: ''; position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 190px; background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.4) 48%, transparent 100%); pointer-events: none; }
 }
+
+/* Keep the mobile navigation aligned and available while scrolling. */
+@media (max-width: 900px) {
+  body .about-header { position: fixed; z-index: 1000; }
+  .hero .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; }
+  .nav { align-items: center; padding: 12px 20px; }
+  .nav__logo { display: flex; align-items: center; }
+  .nav__logo img { display: block; }
+  .nav__toggle { flex: none; align-self: center; }
+}
+
+@media (max-width: 900px) {
+  .nav { transition: padding .3s ease; }
+  .nav__logo img { transition: width .3s ease; }
+  .nav__toggle { transition: width .3s ease, padding .3s ease; }
+  .header-scrolled .nav { padding: 6px 10px; }
+  .header-scrolled .nav__logo img { width: 96px; }
+  .header-scrolled .nav__toggle { width: 44px; padding: 12px; }
+}
+
+@media (max-width: 900px) {
+  .header-scrolled body .about-header::before,
+  .header-scrolled .hero .nav::before { height: 100%; background: rgba(18, 17, 15, .9); }
+}
+@media (max-width: 560px) {
+  .footer__cols { gap: 24px; }
+  .footer__legal { margin-top: 28px; padding-top: 18px; gap: 12px; }
+}
+
+@media (max-width: 560px) {
+  .insta__tag { width: max-content; max-width: calc(100% - 24px); padding: 10px 12px; }
+  .insta__tag span { font-size: 8px; }
+  .insta__tag b { font-size: clamp(11px, 3.3vw, 14px); }
+}
+
+.ticket__logo { display: block; width: 115px; max-width: 42%; height: auto; flex: none; }
+
+@media (max-width: 560px) {
+  .watermark--real { left: auto; right: 0; width: max-content; font-size: 32vw; text-align: right; }
+}
+
+@media (max-width: 560px) {
+  .watermark--real, .watermark--journey, .watermark--year, .ticket-watermark { left: auto; right: 0; width: max-content; text-align: right; }
+}
+
+@media (max-width: 560px) {
+  .photo__intro { margin-top: 22px; padding-bottom: 24px; }
+  .real__text { gap: 24px; margin-top: 32px; }
+  .story--two { margin-top: 36px; }
+  .lens .vf { margin-top: 32px; }
+}
+
+@media (max-width: 560px) {
+  .route__head { gap: 20px; }
+  .route__lede { padding-top: 0; }
+}
+
+@media (max-width: 560px) {
+  .route__foot { margin-top: 36px; }
+  .lens__head { gap: 20px; }
+}
+
+@media (max-width: 560px) {
+  .vf { container-type: inline-size; }
+  .vf__br, .vf__cross, .vf__af { display: block; pointer-events: none; }
+  .vf__br.bl, .vf__br.brr { top: calc(75cqw - 42px); bottom: auto; }
+  .vf__cross { top: 37.5cqw; }
+  .vf__af { left: 38%; top: 22cqw; width: 16cqw; height: 16cqw; }
+}
+
+@media (max-width: 560px) { .ticket-watermark { font-size: 19vw; } }
+
+@media (max-width: 560px) { .watermark--year { top: -28px; } }

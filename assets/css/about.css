@@ -19,6 +19,7 @@
 .about-intro__scroll { margin-top: 44px; padding-bottom: 10px; border-bottom: 1px solid var(--gold); font: 500 10px/1 var(--sans); letter-spacing: .17em; text-transform: uppercase; }
 .about-intro__scroll span { margin-left: 20px; font-size: 16px; }
 .about-intro__image { min-width: 0; overflow: hidden; background: #a29887; }
+.about-intro__image picture { display: contents; }
 .about-intro__image img { width: 100%; height: 100%; object-fit: cover; }
 .about-intro__number { position: absolute; left: 6.5%; bottom: 36px; color: var(--mute); font: 500 9px/1 var(--sans); letter-spacing: .2em; }
 .founder-banner { overflow: hidden; padding-top: 0; }
@@ -134,23 +135,6 @@
 .about-intro { position: sticky; top: 0; z-index: 0; }
 .founder-wrap, .about-story, .about-invitation { position: relative; z-index: 1; }
 .founder-wrap, .about-invitation { background: var(--cream); }
-.about-invitation {
-  overflow: hidden;
-  isolation: isolate;
-  background-image: radial-gradient(ellipse at 12% 20%, rgba(185, 145, 107, .16), transparent 36%), radial-gradient(ellipse at 88% 85%, rgba(185, 145, 107, .13), transparent 38%);
-}
-.about-invitation::before, .about-invitation::after {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  width: clamp(220px, 32vw, 460px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(185, 145, 107, .24);
-  border-radius: 50%;
-  pointer-events: none;
-}
-.about-invitation::before { top: -48%; left: -10%; box-shadow: 0 0 0 24px rgba(185, 145, 107, .035), 0 0 0 48px rgba(185, 145, 107, .025); }
-.about-invitation::after { right: -10%; bottom: -55%; box-shadow: 0 0 0 24px rgba(185, 145, 107, .035), 0 0 0 48px rgba(185, 145, 107, .025); }
 .about-page .footer { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .about-intro { position: relative; } }
 @media (max-width: 560px) {
@@ -176,3 +160,24 @@
   .about-story__images.has-reveal img, .about-story__images.has-reveal img + img { transform: none; transition: none; }
 }
 .about-story__images picture { display: block; min-width: 0; min-height: 0; overflow: hidden; }
+
+/* Compact hero copy on phones across the interior pages. */
+@media (max-width: 560px) {
+  body.about-page .about-intro__copy { top: 15px; }
+  body.about-page .about-intro h1 { font-size: clamp(24px, 6.5vw, 30px); line-height: 1.05; margin: 12px 0 8px; white-space: normal; }
+  body.about-page .about-intro__note { max-width: 320px; font-size: 14px; line-height: 1.4; }
+  body.about-page .about-intro__scroll { margin-top: 12px; padding-bottom: 7px; font-size: 9px; }
+  body.about-page .about-intro__copy .about-eyebrow { gap: 10px; font-size: 9px; }
+  body.about-page .about-intro__copy .about-eyebrow span { width: 28px; }
+}
+
+@media (max-width: 560px) { .about-story__watermark { left: auto; right: 0; } }
+
+@media (max-width: 560px) { .founder { gap: 24px; } }
+
+@media (max-width: 560px) { .founder__watermark { font-size: 24vw; } }
+
+@media (max-width: 560px) {
+  .about-story { padding-top: 45px; }
+  .about-invitation { padding-block: 50px; }
+}

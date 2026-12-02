@@ -208,7 +208,8 @@
 .bl-film--vimeo .bl-film__media { height: auto; aspect-ratio: 2 / 1; }
 
 @media (max-width: 560px) {
-  .bl-films__sticky { padding: 36px 0; }
+  .bl-films__sticky { padding: 85px 0 36px; }
+  .bl-films__title { margin-top: 24px; }
   .bl-films__arrows { display: flex; justify-content: flex-end; gap: 10px; margin: 18px var(--pad) 0; }
   .bl-films__arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--gold); border-radius: 50%; background: transparent; color: var(--gold); font-size: 22px; line-height: 1; }
   .bl-films__arrow:disabled { opacity: .35; cursor: default; }

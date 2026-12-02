@@ -12,3 +12,11 @@
     if ('scrollRestoration' in history) history.scrollRestoration = 'auto';
   }, { once: true });
 })();
+
+(function () {
+  function updateHeader() {
+    document.documentElement.classList.toggle('header-scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+})();
