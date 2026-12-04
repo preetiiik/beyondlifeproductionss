@@ -270,3 +270,7 @@
   .bl-films__arrows { margin-top: 28px; }
   .bl-films__progress { margin-top: 42px; }
 }
+
+@media (max-width: 560px) {
+  .bl-films__sticky { justify-content: flex-start; }
+}
