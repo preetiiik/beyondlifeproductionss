@@ -74,7 +74,7 @@
     return;
   }
 
-  var vh, distance, start, length, hold, active = -1, stops = [];
+  var vh, distance, travel, start, length, hold, active = -1, stops = [];
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var mobilePrev = section.querySelector('[data-film-prev]');
   var mobileNext = section.querySelector('[data-film-next]');
@@ -90,7 +90,8 @@
     // where each card sits on that journey (0–1), used to decide the active card
     stops = films.map(function (f, i) { return i === films.length - 1 ? 1 : (distance ? clamp((f.offsetLeft - firstLeft) / distance, 0, 1) : 0); });
     hold = desktopFilms ? Math.min(vh * 0.2, 180) : 0;
-    length = distance + hold;
+    travel = desktopFilms ? distance : distance * 0.65;
+    length = travel + hold;
     section.style.height = (section.querySelector('.bl-films__sticky').offsetHeight + length) + 'px';
     start = section.getBoundingClientRect().top + window.scrollY;
     update();
@@ -99,7 +100,7 @@
   // eased position so the movement feels smooth even with a notched mouse wheel
   var current = 0, target = 0, raf = null;
   function update() {
-    var p = clamp((window.scrollY - start - hold) / (distance || 1), 0, 1);
+    var p = clamp((window.scrollY - start - hold) / (travel || 1), 0, 1);
     target = p * distance;
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -132,7 +133,7 @@
   }
   function moveFilm(direction) {
     var index = clamp(active + direction, 0, films.length - 1);
-    movePageTo(start + (index ? hold + stops[index] * distance : 0));
+    movePageTo(start + (index ? hold + stops[index] * travel : 0));
   }
   var wheelLocked = false;
   function mobileMove(direction) {
@@ -208,10 +209,10 @@
     if (!link) return;
     link.addEventListener('click', function (event) {
       event.preventDefault();
-      if (i !== active) window.scrollTo({ top: start + (i ? hold + stops[i] * distance : 0), behavior: 'smooth' });
+      if (i !== active) window.scrollTo({ top: start + (i ? hold + stops[i] * travel : 0), behavior: 'smooth' });
     });
     link.addEventListener('focus', function () {
-      window.scrollTo({ top: start + (i ? hold + stops[i] * distance : 0), behavior: 'smooth' });
+      window.scrollTo({ top: start + (i ? hold + stops[i] * travel : 0), behavior: 'smooth' });
     });
   });
 })();
