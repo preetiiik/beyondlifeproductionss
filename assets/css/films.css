@@ -296,3 +296,16 @@
 @media (max-width: 560px) {
   .bl-films__sticky { padding-top: 65px; }
 }
+
+/* Show the start of photography before the mobile film animation ends. */
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .bl-films { background: transparent; z-index: 1; pointer-events: none; }
+  .bl-films__sticky { height: 82svh; pointer-events: auto; background: var(--ink); }
+  .bl-films + .photo { margin-top: -18svh; }
+}
+
+@media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
+  .bl-films__sticky { height: auto; min-height: 82svh; justify-content: flex-start; }
+  .bl-films__arrows { flex-shrink: 0; }
+  .bl-films__progress { flex-shrink: 0; }
+}
