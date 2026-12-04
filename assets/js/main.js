@@ -313,7 +313,10 @@
      ===================================================== */
   var tiles = [].slice.call(document.querySelectorAll('.gallery__grid .g'));
   var updateGalleryTouch = function () {
-    if (canHover) return;
+    if (canHover || window.innerWidth > 700) {
+      tiles.forEach(function (t) { t.classList.remove('is-lit'); });
+      return;
+    }
     tiles.forEach(function (t) {
       var r = t.getBoundingClientRect();
       var c = r.top + r.height / 2;
