@@ -121,4 +121,4 @@
 
 @media (prefers-reduced-motion: no-preference) { .contact-page .contact-hero { position: sticky; top: 0; z-index: 0; } }
 
-@media (max-width: 560px) { body.contact-page .contact-hero .about-intro__copy { top: 40px; } }
+@media (max-width: 560px) { body.contact-page .contact-hero .about-intro__copy { top: 99px; } }

@@ -256,3 +256,17 @@
 @media (min-width: 901px) {
   .bl-film--vimeo:first-child .bl-film__media { height: auto; aspect-ratio: 16 / 9; }
 }
+
+/* Compact film controls on mobile. */
+@media (max-width: 560px) {
+  .bl-films .films__count { gap: 5px; font-size: 10px; letter-spacing: .2em; }
+  .bl-films .films__count b { font-size: 24px; }
+  .bl-films__arrow { width: 34px; height: 34px; font-size: 17px; }
+}
+
+@media (max-width: 560px) {
+  .bl-films__title { margin-top: 34px; }
+  .bl-films__viewport { margin-top: 32px; }
+  .bl-films__arrows { margin-top: 28px; }
+  .bl-films__progress { margin-top: 42px; }
+}

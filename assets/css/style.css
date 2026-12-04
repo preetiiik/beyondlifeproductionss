@@ -717,14 +717,16 @@ html.lenis { scroll-behavior: auto; }
   .hero { min-height: 0; max-height: none; }
   .photo { padding-bottom: 45px; }
   .photo .center { margin-top: 40px; }
-  .ticket__route > span { display: none; }
+  .ticket__route { display: grid; grid-template-columns: 1fr minmax(60px, 1fr) 1fr; align-items: start; gap: 6px; }
+  .ticket__route > div { min-width: 0; }
+  .ticket__route > span { align-self: start; margin-top: 9px; gap: 5px; font-size: 20px; line-height: 1; }
   .ticket-watermark {
     left: 0; right: 0; bottom: -.17em;
     font: 400 16vw/1 var(--serif); letter-spacing: -.08em; text-align: center;
     transform: none;
   }
   .js .ticket-watermark span { opacity: 1; }
-  .route .container, .route.no-pin .container { padding-top: 50px; padding-bottom: 70px; }
+  .route .container, .route.no-pin .container { padding-top: 50px; padding-bottom: 86px; }
   .g--mobile { display: block; }
   .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; background: var(--ink); }
   .gallery__grid .g:nth-child(3n + 1) { grid-column: span 2; }
@@ -736,7 +738,7 @@ html.lenis { scroll-behavior: auto; }
   }
   .watermark--journey {
     left: 0; right: 0; bottom: -.17em;
-    font-size: 19vw; line-height: 1; letter-spacing: -.08em; text-align: center;
+    font-size: 25vw; line-height: 1; letter-spacing: -.08em; text-align: center;
   }
   .watermark--year { top: 20px; }
   .story--one { gap: 0; }
@@ -863,7 +865,7 @@ html.lenis { scroll-behavior: auto; }
   .vf__af { left: 72%; top: 45cqw; width: 16cqw; height: 16cqw; }
 }
 
-@media (max-width: 560px) { .ticket-watermark { font-size: 19vw; } }
+@media (max-width: 560px) { .ticket-watermark { font-size: 20vw; } }
 
 @media (max-width: 560px) { .watermark--year { top: 0; font-size: 22vw; line-height: 1; } }
 

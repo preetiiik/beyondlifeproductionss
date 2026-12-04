@@ -16,6 +16,7 @@
 .about-intro h1 { margin: 34px 0 30px; }
 .about-intro h1 em, .founder h2 em, .about-story h2 em, .about-invitation h2 em { color: var(--gold); font-style: normal; }
 .about-intro__note { max-width: 355px; color: var(--body); font: 300 14px/1.85 var(--sans); }
+@media (max-width: 560px) { .about-intro__note { display: none; } }
 .about-intro__scroll { margin-top: 44px; padding-bottom: 10px; border-bottom: 1px solid var(--gold); font: 500 10px/1 var(--sans); letter-spacing: .17em; text-transform: uppercase; }
 .about-intro__scroll span { margin-left: 20px; font-size: 16px; }
 .about-intro__image { min-width: 0; overflow: hidden; background: #a29887; }
@@ -141,7 +142,7 @@
 @media (max-width: 560px) {
   .about-intro { height: 100svh; min-height: 0; }
   .about-intro__image { height: auto; min-height: 0; }
-  .about-intro__copy { padding: 150px 24px 50px; transform: translateY(35px); }
+  .about-intro__copy { padding: 209px 24px 50px; transform: translateY(35px); }
   .about-intro__note { font-size: 18px; }
 }
 
@@ -157,10 +158,10 @@
 
 /* Compact hero copy on phones across the interior pages. */
 @media (max-width: 560px) {
-  body.about-page .about-intro__copy { top: 15px; }
+  body.about-page .about-intro__copy { top: 59px; }
   body.about-page .about-intro h1 { font-size: clamp(24px, 6.5vw, 30px); line-height: 1.05; margin: 12px 0 8px; white-space: normal; }
   body.about-page .about-intro__note { max-width: 320px; font-size: 14px; line-height: 1.4; }
-  body.about-page .about-intro__scroll { margin-top: 12px; padding-bottom: 7px; font-size: 9px; }
+  body.about-page .about-intro__scroll { margin-top: 5px; padding-bottom: 7px; font-size: 9px; }
   body.about-page .about-intro__copy .about-eyebrow { gap: 10px; font-size: 9px; }
   body.about-page .about-intro__copy .about-eyebrow span { width: 28px; }
 }
