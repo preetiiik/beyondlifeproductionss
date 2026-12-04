@@ -277,10 +277,22 @@
 
 /* Size the mobile pinned frame to its content rather than the viewport. */
 @media (max-width: 560px) and (prefers-reduced-motion: no-preference) {
-  .bl-films__sticky { height: 82svh; min-height: 0; padding-bottom: 36px; justify-content: space-between; }
+  .bl-films__sticky { height: 90svh; min-height: 0; padding-bottom: 36px; justify-content: space-between; }
 }
+
+
+
+
+/* Keep the heading and controls within the mobile films frame. */
+@media (max-width: 560px) {
+  .bl-films__eyebrow { font-size: clamp(8px, 2.5vw, 12px); letter-spacing: .15em; white-space: nowrap; }
+  .bl-films__eyebrow .bl-films__rule { width: 32px; }
+  .bl-films__title { font-size: clamp(26px, 7vw, 40px); }
+  .bl-films__arrows { margin-top: 18px; }
+  .bl-films__progress { margin-top: 20px; }
+}
+
 
 @media (max-width: 560px) {
-  .bl-films__sticky { padding-top: 105px; }
+  .bl-films__sticky { padding-top: 65px; }
 }
-
