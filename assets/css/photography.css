@@ -37,7 +37,7 @@
 .photo-gallery__grid { columns: 3; column-gap: 16px; }
 .photo-gallery__grid img { display: block; width: 100%; height: auto; margin-bottom: 16px; break-inside: avoid; background: #ded6ca; }
 @media (max-width: 800px) { .photo-introduction { grid-template-columns: 1fr; } .photo-collections__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px 16px; } .photo-gallery__grid { columns: 2; } }
-@media (max-width: 560px) { .photography-hero h1 { font-size: clamp(25px, 7vw, 40px); white-space: normal; } .photo-introduction, .photo-collections, .photo-gallery { padding: 70px 24px; } .photo-gallery__grid { column-gap: 8px; } .photo-gallery__grid img { margin-bottom: 8px; } }
+@media (max-width: 560px) { .photography-hero h1 { font-size: clamp(25px, 7vw, 40px); white-space: normal; } .photo-introduction, .photo-collections, .photo-gallery { padding: 70px 24px; } .photo-gallery__grid { columns: 1; } .photo-gallery__grid img { margin-bottom: 8px; } }
 @media (prefers-reduced-motion: reduce) { .photo-collection__image img, .photo-collection__overlay { transition: none; } }
 
 /* The photography landing hero takes its split composition from the reference. */
