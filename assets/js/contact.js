@@ -15,6 +15,6 @@
       'Venue: ' + data.get('venue'),
       'Event details: ' + data.get('details')
     ].join('\n');
-    window.location.href = 'mailto:hello@beyondlifeproductions.com?subject=' + encodeURIComponent('Event enquiry') + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:hello@beyondlifeproductions.in?subject=' + encodeURIComponent('Event enquiry') + '&body=' + encodeURIComponent(body);
   });
 })();

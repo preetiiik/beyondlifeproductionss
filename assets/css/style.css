@@ -238,7 +238,7 @@ ul, ol { padding: 0; list-style: none; }
 .photo .h-display { font-size: clamp(44px, 5.8vw, 84px); letter-spacing: -.02em; line-height: 1.07; }
 .watermark--year { right: -10px; top: 100px; font-family: var(--serif); font-size: clamp(110px, 18vw, 259px); letter-spacing: -.08em; }
 .photo__intro {
-  display: grid; grid-template-columns: minmax(0, 486px) minmax(0, 234px); gap: 40px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;
   margin: 42px 0 0 26%; padding-bottom: 40px; border-bottom: 1px solid var(--rule);
 }
 .photo__intro p { font-size: 12px; line-height: 1.8; color: var(--body-2); }
@@ -702,9 +702,6 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 700px) { .ticket-section { padding: 70px 20px; } .ticket { grid-template-columns: 1fr; } .ticket__stub { border-left: 0; border-top: 1px dashed #c9bfb1; flex-direction: row; align-items: end; gap: 20px; } .ticket__stub::before, .ticket__stub::after { display: none; } .ticket__stub > div:last-child { width: 35%; } .ticket__details { margin-top: 20px; } .ticket-contact { gap: 30px; flex-wrap: wrap; } }
 @media (max-width: 420px) { .ticket__fields { gap: 20px 16px; } .ticket__action { align-items: flex-start; flex-direction: column; } .ticket__top small { font-size: 7px; } }
 
-.js .ticket-watermark span { opacity: 0; transition: opacity .35s ease; }
-.js .ticket-watermark span.is-visible { opacity: 1; }
-@media (prefers-reduced-motion: reduce) { .js .ticket-watermark span { opacity: 1; transition: none; } }
 
 @media (min-width: 901px) and (max-height: 800px) {
   .films__title-row .h-display { font-size: clamp(38px, 5vw, 64px); margin-top: 12px; }

@@ -44,7 +44,7 @@
     if (!enquiryForm.reportValidity()) return;
     var data = new FormData(enquiryForm);
     var body = ['Name: ' + data.get('name'), 'Partner: ' + data.get('partner'), 'Wedding date: ' + data.get('date'), 'Destination: ' + data.get('destination'), 'Phone: ' + data.get('phone'), 'Email: ' + data.get('email'), 'Interested in: ' + data.get('service')].join('\n');
-    window.location.href = 'mailto:hello@beyondlifeproductions.com?subject=' + encodeURIComponent('Wedding enquiry') + '&body=' + encodeURIComponent(body);
+    window.location.href = 'mailto:hello@beyondlifeproductions.in?subject=' + encodeURIComponent('Wedding enquiry') + '&body=' + encodeURIComponent(body);
   });
 
   /* =====================================================
@@ -258,24 +258,8 @@
      ===================================================== */
   var parallaxEls = [].slice.call(document.querySelectorAll('[data-parallax]'));
   var driftEls = [].slice.call(document.querySelectorAll('[data-drift]'));
-  var ticketWatermark = document.querySelector('.ticket-watermark');
-  var ticketLetters = ticketWatermark ? [].slice.call(ticketWatermark.querySelectorAll('span')) : [];
   var hero = document.querySelector('.hero');
   var updateParallax = function () {
-    if (ticketWatermark && !reduceMotion && window.innerWidth <= 560) {
-      var togetherRect = ticketWatermark.parentElement.getBoundingClientRect();
-      var togetherX = -(1 - clamp(togetherRect.bottom / vh, 0, 1)) * ticketWatermark.parentElement.clientWidth * 0.08;
-      ticketWatermark.style.transform = 'translate3d(' + togetherX.toFixed(1) + 'px,0,0)';
-    } else if (ticketWatermark) {
-      ticketWatermark.style.transform = '';
-    }
-    if (ticketWatermark && !reduceMotion && window.innerWidth > 560) {
-      var ticketRect = ticketWatermark.getBoundingClientRect();
-      var ticketProgress = clamp((vh * 0.85 - ticketRect.top) / (vh * 0.45), 0, 1);
-      ticketLetters.forEach(function (letter, i) {
-        letter.classList.toggle('is-visible', ticketProgress >= (i + 1) / ticketLetters.length);
-      });
-    }
     parallaxEls.forEach(function (el) {
       var r = el.parentElement.getBoundingClientRect();
       if (r.bottom < -100 || r.top > vh + 100) return;
