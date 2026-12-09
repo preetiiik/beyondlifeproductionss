@@ -13,6 +13,26 @@
   var bar = document.getElementById('films-bar');
   var vimeoFilms = [].slice.call(section.querySelectorAll('.bl-film--vimeo'));
   var sectionVisible = false;
+  function vimeoCommand(player, method, value) {
+    if (player.contentWindow) player.contentWindow.postMessage(JSON.stringify({ method: method, value: value }), 'https://player.vimeo.com');
+  }
+  window.addEventListener('message', function (event) {
+    if (event.origin !== 'https://player.vimeo.com') return;
+    var data;
+    try { data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data; } catch (error) { return; }
+    if (!data) return;
+    vimeoFilms.forEach(function (film) {
+      var player = film.querySelector('iframe');
+      if (event.source !== player.contentWindow || !player.getAttribute('src')) return;
+      if (data.event === 'ready') {
+        vimeoCommand(player, 'addEventListener', 'play');
+        vimeoCommand(player, 'setVolume', 0);
+        vimeoCommand(player, 'play');
+      } else if (data.event === 'play') {
+        player.classList.add('is-ready');
+      }
+    });
+  });
   function syncVimeo() {
     vimeoFilms.forEach(function (film) {
       var player = film.querySelector('iframe');
@@ -30,7 +50,11 @@
     vimeoFilms.forEach(function (film) {
       var player = film.querySelector('iframe');
       player.addEventListener('load', function () {
-        if (player.getAttribute('src')) player.classList.add('is-ready');
+        if (!player.getAttribute('src')) return;
+        vimeoCommand(player, 'addEventListener', 'play');
+        vimeoCommand(player, 'setVolume', 0);
+        vimeoCommand(player, 'play');
+        setTimeout(function () { if (player.getAttribute('src')) player.classList.add('is-ready'); }, 5000);
       });
       new MutationObserver(syncVimeo).observe(film, { attributes: true, attributeFilter: ['class'] });
     });
