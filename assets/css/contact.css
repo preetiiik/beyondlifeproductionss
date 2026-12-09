@@ -120,5 +120,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) { .contact-page .contact-hero { position: sticky; top: 0; z-index: 0; } }
-
 @media (max-width: 560px) { body.contact-page .contact-hero .about-intro__copy { top: 99px; } }
+@media (min-width: 561px) {
+  body.contact-page .contact-hero { height: 100svh; min-height: 620px; }
+}
+

@@ -61,8 +61,8 @@
 @media (prefers-reduced-motion: reduce) { .films-introduction.has-text-reveal > * { opacity: 1; transform: none; transition: none; } }
 
 @media (prefers-reduced-motion: no-preference) { .films-page .films-hero { position: sticky; top: 0; z-index: 0; } }
-
 @media (max-width: 560px) { body.films-page .films-hero .about-intro__copy { top: 67px; } }
+
 
 .film-story__button[data-video="1050804122"] img,
 .films-page.has-film-zoom .film-story__button[data-video="1050804122"] img { object-fit: cover; }

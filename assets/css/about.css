@@ -166,6 +166,18 @@
   body.about-page .about-intro__copy .about-eyebrow span { width: 28px; }
 }
 
+/* Keep desktop interior-page hero titles on the same horizontal line. */
+@media (min-width: 561px) {
+  body.about-page .about-intro { height: 100svh; }
+  body.about-page .about-intro .about-intro__copy {
+    position: absolute;
+    top: 48%;
+    left: 0;
+    padding: 0 24px;
+    transform: none;
+  }
+}
+
 @media (max-width: 560px) { .about-story__watermark { left: auto; right: 0; } }
 
 @media (max-width: 560px) { .founder { gap: 24px; } }
